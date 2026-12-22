@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { Lang } from '$lib/types';
-	import { inspectPhrase, type PhraseInspection } from '$lib/crypto/mnemonic';
-	import { t } from '$lib/i18n';
-	import LangSelect from '$lib/components/LangSelect.svelte';
-	import PhraseField from '$lib/components/PhraseField.svelte';
-	import SecretWarning from '$lib/components/SecretWarning.svelte';
+	import type { Lang } from '#lib/types.ts';
+	import { inspectPhrase, type PhraseInspection } from '#lib/crypto/mnemonic.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import LangSelect from '#lib/components/LangSelect.svelte';
+	import PhraseField from '#lib/components/PhraseField.svelte';
+	import SecretWarning from '#lib/components/SecretWarning.svelte';
 
 	let phrase = '';
 	let lang: Lang | 'auto' = 'auto';
@@ -23,8 +23,10 @@
 	<button
 		type="button"
 		class="w-fit rounded-sm bg-orange-500/90 px-3 py-1 text-neutral-900 hover:bg-orange-400"
-		on:click={check}>{$t.check}</button
+		on:click={check}
 	>
+		{$t.check}
+	</button>
 
 	{#if result}
 		<div class="flex flex-col gap-3">
@@ -40,10 +42,14 @@
 			{/if}
 			{#if result.lang}<p class="text-sm text-neutral-500">{$t.language}: {result.lang}</p>{/if}
 			{#if result.entropy}
-				<p class="break-all text-sm"><span class="text-neutral-500">{$t.entropyLabel}: </span>{result.entropy}</p>
+				<p class="break-all text-sm">
+					<span class="text-neutral-500">{$t.entropyLabel}: </span>{result.entropy}
+				</p>
 			{/if}
 			{#if result.bits}
-				<p class="break-all text-sm"><span class="text-neutral-500">{$t.bitsLabel}: </span>{result.bits}</p>
+				<p class="break-all text-sm">
+					<span class="text-neutral-500">{$t.bitsLabel}: </span>{result.bits}
+				</p>
 			{/if}
 			{#if result.rows.length}
 				<div class="overflow-x-auto">

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { Lang } from '$lib/types';
-	import { detectLang, lastWordCandidates, splitWords } from '$lib/crypto/mnemonic';
-	import { t } from '$lib/i18n';
-	import LangSelect from '$lib/components/LangSelect.svelte';
-	import PhraseField from '$lib/components/PhraseField.svelte';
-	import SecretWarning from '$lib/components/SecretWarning.svelte';
+	import type { Lang } from '#lib/types.ts';
+	import { detectLang, lastWordCandidates, splitWords } from '#lib/crypto/mnemonic.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import LangSelect from '#lib/components/LangSelect.svelte';
+	import PhraseField from '#lib/components/PhraseField.svelte';
+	import SecretWarning from '#lib/components/SecretWarning.svelte';
 
 	let phrase = '';
 	let lang: Lang | 'auto' = 'auto';
@@ -37,8 +37,10 @@
 	<button
 		type="button"
 		class="w-fit rounded-sm bg-orange-500/90 px-3 py-1 text-neutral-900"
-		on:click={recover}>{$t.recoverAction}</button
+		on:click={recover}
 	>
+		{$t.recoverAction}
+	</button>
 	{#if error}<p class="text-sm text-orange-200">{error}</p>{/if}
 	{#if candidates.length}
 		<p class="text-sm text-neutral-400">{$t.recoverCount}: {candidates.length}</p>

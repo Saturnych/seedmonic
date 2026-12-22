@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Lang } from '$lib/types';
+	import type { Lang } from '#lib/types.ts';
 
 	export let wordSets: Record<Lang, string[]>;
 	export let lang: Lang = 'en';

@@ -85,10 +85,13 @@ const en = {
 	scamChain: 'network history',
 	publishedPhrase: 'This is a published test phrase. Never send funds to it.',
 	weakEntropy: 'The entropy looks weak or patterned.',
-	phraseLooksOrdinary: 'No published-phrase or weak-entropy signal was found. That does not prove the phrase is safe.',
+	phraseLooksOrdinary:
+		'No published-phrase or weak-entropy signal was found. That does not prove the phrase is safe.',
 	guideSupport: 'Support will never ask for a seed phrase, including a “verification” phrase.',
-	guideGifted: 'A phrase that someone else gave you is controlled by that person. Do not deposit to it.',
-	guideWallet: 'Install wallets only from the official site or store. A lookalike page can steal the phrase.',
+	guideGifted:
+		'A phrase that someone else gave you is controlled by that person. Do not deposit to it.',
+	guideWallet:
+		'Install wallets only from the official site or store. A lookalike page can steal the phrase.',
 	guideBalance:
 		'An empty balance does not prove a phrase is safe. Transaction history on a phrase someone handed you usually means someone else can spend it.',
 	lookupPlaceholder: 'domain, URL, BTC address, or ETH address',
@@ -97,16 +100,19 @@ const en = {
 	listLoading: 'loading lists…',
 	listFailed: 'could not load a public list',
 	domainBlocked: 'This domain is on the MetaMask phishing list.',
-	domainClear: 'This domain is not on the downloaded phishing list. A miss does not mean the site is safe.',
+	domainClear:
+		'This domain is not on the downloaded phishing list. A miss does not mean the site is safe.',
 	addressInvalid: 'This is not a valid BTC or ETH address.',
 	addressChecksumBad: 'The ETH address fails the EIP-55 checksum.',
 	addressSanctioned: 'This address is on the OFAC sanctioned list.',
-	addressClear: 'This address is not on the downloaded OFAC list. That list is not a complete scam database.',
+	addressClear:
+		'This address is not on the downloaded OFAC list. That list is not a complete scam database.',
 	chainAction: 'check network history',
 	chainNeedsNetwork: 'Network history needs an internet connection.',
 	chainExplain:
 		'This sends the derived addresses, not the phrase, to mempool.space or blockstream.info and ethereum-rpc.publicnode.com. Those services see the addresses and your IP.',
-	chainEmpty: 'No transactions on the first addresses. That does not prove the phrase is unused or safe.',
+	chainEmpty:
+		'No transactions on the first addresses. That does not prove the phrase is unused or safe.',
 	chainUsed: 'At least one first address has transaction history.',
 	chainFailed: 'network lookup failed',
 	txCount: 'transactions',

@@ -14,5 +14,4 @@
 	autocomplete="off"
 	autocapitalize="off"
 	spellcheck="false"
-	aria-label={placeholder}
-></textarea>
+	aria-label={placeholder}></textarea>

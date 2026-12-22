@@ -3,7 +3,7 @@ import HDKey from 'hdkey';
 import bip39 from 'bip39';
 import * as bitcoin from 'bitcoinjs-lib';
 import { bufferToHex, privateToAddress, toChecksumAddress } from 'ethereumjs-util';
-import type { Lang } from '$lib/types';
+import type { Lang } from '#lib/types.ts';
 import { canonicalPhrase } from './mnemonic';
 
 export type DerivedWallet = {

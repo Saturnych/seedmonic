@@ -1,5 +1,5 @@
 <script lang="ts">
-	import consts from '$lib/vars/consts';
+	import consts from '#lib/vars/consts.ts';
 
 	export let title = 'bip39';
 </script>

@@ -1,7 +1,7 @@
 import './polyfill';
 import bip39 from 'bip39';
-import type { Lang } from '$lib/types';
-import { wordlists } from '$lib/wordlists';
+import type { Lang } from '#lib/types.ts';
+import { wordlists } from '#lib/wordlists/index.ts';
 
 export const LANGS: Lang[] = ['en', 'es', 'fr', 'it', 'pt', 'cz', 'jp', 'kr', 'cn', 'cnt'];
 
@@ -165,7 +165,9 @@ export function assessEntropy(entropy: string): EntropyRisk {
 	if (bytes.every((byte) => byte === 0)) reasons.push('zero');
 	else if (unique === 1) reasons.push('repeated');
 	if (unique > 0 && unique <= 2 && bytes.length >= 16) reasons.push('low-unique');
-	const sequential = bytes.every((byte, index) => index === 0 || byte === (bytes[index - 1] + 1) % 256);
+	const sequential = bytes.every(
+		(byte, index) => index === 0 || byte === (bytes[index - 1] + 1) % 256
+	);
 	if (sequential && bytes.length >= 16) reasons.push('sequential');
 	return { weak: reasons.length > 0, reasons };
 }
