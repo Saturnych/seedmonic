@@ -1,0 +1,28 @@
+# Seedmonic
+
+> Browser-only BIP39 wordlists and tools at https://seedmonic.ru/. Mnemonics stay in the browser and are not sent to a Seedmonic server.
+
+Base URL: https://seedmonic.ru/
+
+Seedmonic checks phrases, converts entropy, derives the first BTC and ETH addresses, generates phrases, recovers a missing last word, and reviews scam signals. The header shows whether the browser is online or offline. While online, the site warns not to enter a funded phrase.
+
+List checks download public lists and match locally. Network history is optional and sends derived addresses, not the phrase. A miss on a list, or an empty balance, does not prove that a phrase or site is safe.
+
+### Docs
+
+- [English documentation](https://github.com/Saturnych/seedmonic/blob/develop/docs/en.md): tools, paths, privacy, and the test vector
+- [Russian documentation](https://github.com/Saturnych/seedmonic/blob/develop/docs/ru.md): the same notes in Russian
+- [Agent notes](https://github.com/Saturnych/seedmonic/blob/develop/AGENTS.md): safety rules for code changes
+- [English README](https://github.com/Saturnych/seedmonic/blob/develop/README.md): setup and tool index
+- [Russian README](https://github.com/Saturnych/seedmonic/blob/develop/README.ru.md): setup and tool index in Russian
+
+## Pages
+
+- [Home](https://seedmonic.ru/): tool catalog
+- [Wordlist](https://seedmonic.ru/bip39): BIP39 word search
+- [Phrase check](https://seedmonic.ru/phrase): mnemonic validation
+- [Entropy](https://seedmonic.ru/entropy): entropy and mnemonic conversion
+- [Addresses](https://seedmonic.ru/derive): seed and first addresses
+- [Generate](https://seedmonic.ru/generate): new phrase
+- [Last word](https://seedmonic.ru/recover): last-word candidates
+- [Scam check](https://seedmonic.ru/scam): phrase, domain, address, and network checks

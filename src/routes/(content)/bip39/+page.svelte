@@ -3,7 +3,7 @@
 	import type { Lang } from '$lib/types';
 	import { isEnglish, normalize } from '$lib/utils';
 	import { wordlists as wordSets } from '$lib/wordlists';
-	import consts from '$lib/vars/consts';
+	import { t } from '$lib/i18n';
 	import SearchInput from '$lib/components/bip39/SearchInput.svelte';
 	import HeaderInfo from '$lib/components/bip39/HeaderInfo.svelte';
 	import LanguagePicker from '$lib/components/bip39/LanguagePicker.svelte';
@@ -15,7 +15,9 @@
 	let search: string = '';
 	$: _search = search.toLowerCase().trim();
 
-	const clearSearch = (): void => (search = '');
+	const clearSearch = (): void => {
+		search = '';
+	};
 
 	const wordOrdinal = (word: string): number => {
 		return wordlist.indexOf(word) + 1;
@@ -33,9 +35,6 @@
 
 		const wordMatch = normalize(word).startsWith(normalize(_search));
 		if (wordMatch) return true;
-
-		const normalizedWordMatch = normalize(word).startsWith(normalize(_search));
-		if (normalizedWordMatch) return true;
 
 		const parsedNumber = parseInt(_search);
 		if (isNaN(parsedNumber)) return false;
@@ -63,25 +62,30 @@
 		<LanguagePicker bind:lang {wordSets} />
 		<div class="mt-6 flex flex-col items-start justify-between gap-8 sm:flex-row">
 			<HeaderInfo />
-			<SearchInput bind:value={search} />
+			<SearchInput bind:value={search} placeholder={$t.searchWord} />
 		</div>
 	</div>
 
 	<section>
-		{#if filteredWordlist?.length>0}
+		{#if filteredWordlist?.length > 0}
 			<div class="cursor-crosshair columns-1 gap-8 sm:mt-16 sm:columns-3 md:columns-4">
 				{#each filteredWordlist as word, i}
-					<Word {word} ordinal={wordOrdinal(word)} highlighted={isFirstExampleOfLetter(word, i)} found={filteredWordlist.length} />
+					<Word
+						{word}
+						ordinal={wordOrdinal(word)}
+						highlighted={isFirstExampleOfLetter(word, i)}
+						found={filteredWordlist.length}
+					/>
 				{/each}
 			</div>
 		{:else}
 			<div class="mt-20 flex flex-col items-center justify-center gap-5 text-neutral-50/20">
-				<p class="px-2">no words found</p>
+				<p class="px-2">{$t.noWords}</p>
 				<button
 					on:click={clearSearch}
 					class="flex items-center gap-1 rounded-sm bg-neutral-50/5 px-2 py-1 text-sm ring-neutral-600 hover:text-neutral-50/40 focus:outline-none focus:ring-2"
 				>
-					clear
+					{$t.clear}
 					<Icon icon="ic:sharp-clear" class="text-base" />
 				</button>
 			</div>
