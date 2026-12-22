@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { normalize } from '$lib/utils';
+	import { normalize } from '#lib/utils.ts';
 	import Icon from '@iconify/svelte';
 
 	export let value = '';
@@ -19,12 +19,11 @@
 	<textarea
 		rows="4"
 		cols="50"
-		aria-label="{placeholder}"
+		aria-label={placeholder}
 		bind:value
 		class={`w-full bg-transparent py-2 px-3 placeholder:text-neutral-600 focus:outline-none focus-visible:outline-none ${classes}`}
 		{placeholder}
-		{name}
-	></textarea>
+		{name}></textarea>
 	{#if hasValue}
 		<button
 			on:click={() => (value = '')}

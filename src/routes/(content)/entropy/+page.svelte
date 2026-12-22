@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { Lang } from '$lib/types';
-	import { entropyToPhrase, phraseToEntropy } from '$lib/crypto/mnemonic';
-	import { t } from '$lib/i18n';
-	import LangSelect from '$lib/components/LangSelect.svelte';
-	import PhraseField from '$lib/components/PhraseField.svelte';
-	import SecretWarning from '$lib/components/SecretWarning.svelte';
+	import type { Lang } from '#lib/types.ts';
+	import { entropyToPhrase, phraseToEntropy } from '#lib/crypto/mnemonic.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import LangSelect from '#lib/components/LangSelect.svelte';
+	import PhraseField from '#lib/components/PhraseField.svelte';
+	import SecretWarning from '#lib/components/SecretWarning.svelte';
 
 	let lang: Lang | 'auto' = 'en';
 	let entropy = '';
@@ -53,8 +53,10 @@
 		<button
 			type="button"
 			class="w-fit rounded-sm bg-orange-500/90 px-3 py-1 text-neutral-900"
-			on:click={toPhrase}>{$t.convert}</button
+			on:click={toPhrase}
 		>
+			{$t.convert}
+		</button>
 		{#if fromEntropy}<p class="ym-hide-content break-words">{fromEntropy}</p>{/if}
 	</section>
 
@@ -64,8 +66,10 @@
 		<button
 			type="button"
 			class="w-fit rounded-sm bg-orange-500/90 px-3 py-1 text-neutral-900"
-			on:click={toEntropy}>{$t.convert}</button
+			on:click={toEntropy}
 		>
+			{$t.convert}
+		</button>
 		{#if fromPhrase}<p class="break-all">{fromPhrase}</p>{/if}
 	</section>
 

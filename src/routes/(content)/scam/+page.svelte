@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { Lang } from '$lib/types';
+	import type { Lang } from '#lib/types.ts';
 	import {
 		assessEntropy,
 		inspectPhrase,
 		isPublishedPhrase,
 		type PhraseInspection
-	} from '$lib/crypto/mnemonic';
-	import { deriveWallet } from '$lib/crypto/derive';
+	} from '#lib/crypto/mnemonic.ts';
+	import { deriveWallet } from '#lib/crypto/derive.ts';
 	import {
 		detectAddress,
 		ethChecksumOk,
@@ -16,12 +16,12 @@
 		matchAddress,
 		matchDomain,
 		type ChainStat
-	} from '$lib/crypto/scam';
-	import { t } from '$lib/i18n';
-	import { online } from '$lib/network';
-	import LangSelect from '$lib/components/LangSelect.svelte';
-	import PhraseField from '$lib/components/PhraseField.svelte';
-	import SecretWarning from '$lib/components/SecretWarning.svelte';
+	} from '#lib/crypto/scam.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { online } from '#lib/network.ts';
+	import LangSelect from '#lib/components/LangSelect.svelte';
+	import PhraseField from '#lib/components/PhraseField.svelte';
+	import SecretWarning from '#lib/components/SecretWarning.svelte';
 
 	let phrase = '';
 	let lang: Lang | 'auto' = 'auto';
@@ -124,8 +124,10 @@
 		<button
 			type="button"
 			class="w-fit rounded-sm bg-orange-500/90 px-3 py-1 text-neutral-900"
-			on:click={checkPhrase}>{$t.check}</button
+			on:click={checkPhrase}
 		>
+			{$t.check}
+		</button>
 		{#if inspection}
 			<p>{inspection.valid ? $t.resultValid : $t.resultInvalid}</p>
 			{#if published}<p class="text-sm text-orange-200">{$t.publishedPhrase}</p>{/if}
@@ -150,8 +152,10 @@
 			type="button"
 			class="w-fit rounded-sm bg-orange-500/90 px-3 py-1 text-neutral-900 disabled:opacity-40"
 			disabled={!$online || lookupBusy}
-			on:click={checkLookup}>{lookupBusy ? $t.listLoading : $t.lookupAction}</button
+			on:click={checkLookup}
 		>
+			{lookupBusy ? $t.listLoading : $t.lookupAction}
+		</button>
 		{#if lookupMessage}<p class="text-sm text-neutral-300">{lookupMessage}</p>{/if}
 	</section>
 
@@ -163,8 +167,10 @@
 			type="button"
 			class="w-fit rounded-sm bg-orange-500/90 px-3 py-1 text-neutral-900 disabled:opacity-40"
 			disabled={!$online || chainBusy}
-			on:click={checkChain}>{$t.chainAction}</button
+			on:click={checkChain}
 		>
+			{$t.chainAction}
+		</button>
 		{#if chainMessage}<p class="text-sm text-neutral-300">{chainMessage}</p>{/if}
 		{#each chainStats as stat}
 			<div class="border-t border-neutral-800 py-2 text-sm">

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import type { Lang } from '$lib/types';
-	import { LANGS } from '$lib/crypto/mnemonic';
-	import { t } from '$lib/i18n';
+	import type { Lang } from '#lib/types.ts';
+	import { LANGS } from '#lib/crypto/mnemonic.ts';
+	import { t } from '#lib/i18n/index.ts';
 
 	export let lang: Lang | 'auto' = 'en';
 	export let allowAuto = false;

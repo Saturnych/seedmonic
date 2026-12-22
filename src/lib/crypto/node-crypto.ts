@@ -53,7 +53,8 @@ class HmacStream {
 			data.set(chunk, offset);
 			offset += chunk.length;
 		}
-		const hashed = this.hash === 'sha256' ? hmac(sha256, this.key, data) : hmac(sha512, this.key, data);
+		const hashed =
+			this.hash === 'sha256' ? hmac(sha256, this.key, data) : hmac(sha512, this.key, data);
 		return Buffer.from(hashed);
 	}
 }

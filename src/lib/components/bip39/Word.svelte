@@ -4,16 +4,17 @@
 	export let highlighted: boolean = false;
 	export let found: number = 2048;
 
-	const getPows = (num: number): number[] => { // zero = 2046
+	const getPows = (num: number): number[] => {
+		// zero = 2046
 		const base: number = 2;
 		const pows: number[] = [];
 		let summ: number = 0;
-		for (let p=11;p>=0;p--) {
+		for (let p = 11; p >= 0; p--) {
 			const pow: number = Math.pow(base, p); // 2048- 1024+ 512+ 256+ 128+ 64+ 32+ 16+ 8+ 4+ 2+
-			if ((summ+pow)>num) continue;	// 2048- 1024+ 1536+ 1792+ 1920+ 1984+ 2016+ 2032+ 2040+ 2044+ 2046+
+			if (summ + pow > num) continue; // 2048- 1024+ 1536+ 1792+ 1920+ 1984+ 2016+ 2032+ 2040+ 2044+ 2046+
 			pows.push(pow); // 1024 512 256 128 64 32 16 8 4 2
 			summ += pow; // 1024 1536 1792 1920 1984 2016 2032 2040 2044 2046
-			if (summ===num) break; // 2046
+			if (summ === num) break; // 2046
 		}
 		return pows;
 	};
@@ -37,6 +38,8 @@
 </div>
 
 <style>
+	@reference '../../../app.css';
+
 	.highlighted {
 		--letter: 'A';
 		@apply bg-orange-400/10;
