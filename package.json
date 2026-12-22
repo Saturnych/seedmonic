@@ -1,7 +1,7 @@
 {
 	"name": "seedmonic",
 	"version": "0.0.1",
-	"description": "bip39 wordlists & search",
+	"description": "bip39 wordlists and browser tools",
 	"private": false,
 	"type": "module",
 	"license": "MIT",
@@ -24,6 +24,7 @@
 		"start": "vite dev --host",
 		"build": "vite build",
 		"preview": "vite preview --port 3311 --host",
+		"test": "vitest run",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
@@ -54,11 +55,15 @@
 		"vitest": "^4.1.12"
 	},
 	"dependencies": {
+		"@noble/hashes": "^2.5.1",
 		"bip39": "^3.1.0",
 		"bitcoinjs-lib": "^6.1.10",
+		"buffer": "^6.0.3",
 		"cookie": "^1.0.2",
 		"ethereumjs-util": "^7.1.5",
-		"hdkey": "^2.1.0"
+		"events": "^3.3.0",
+		"hdkey": "^2.1.0",
+		"stream-browserify": "^3.0.0"
 	},
 	"peerDependencies": {
 		"svelte": "^5.60.2"

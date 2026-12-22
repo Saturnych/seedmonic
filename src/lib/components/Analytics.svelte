@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { browser } from '$app/environment';
-	import { page } from '$app/stores'
+	import { page } from '$app/stores';
 
 	export let title: string;
 	export let gtagId: string;

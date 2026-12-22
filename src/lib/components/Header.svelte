@@ -1,9 +1,31 @@
 <script lang="ts">
-	import consts from '$lib/vars/consts';
+	import { t } from '$lib/i18n';
+	import LocaleSwitch from '$lib/components/LocaleSwitch.svelte';
+	import NetworkBadge from '$lib/components/NetworkBadge.svelte';
+
+	const links = [
+		{ href: '/', key: 'navHome' },
+		{ href: '/bip39', key: 'navWords' },
+		{ href: '/phrase', key: 'navPhrase' },
+		{ href: '/entropy', key: 'navEntropy' },
+		{ href: '/derive', key: 'navDerive' },
+		{ href: '/generate', key: 'navGenerate' },
+		{ href: '/recover', key: 'navRecover' },
+		{ href: '/scam', key: 'navScam' }
+	] as const;
 </script>
 
-<div class="mt-auto">
-	<div class="flex flex-wrap items-center justify-left text-neutral-50/20 gap-4 py-4">
-		<a href="/" title="home">home</a> | <a href="/bip39" title="bip39 words">bip39 words</a>
+<div class="flex flex-col gap-3 py-4">
+	<div class="flex flex-wrap items-center justify-between gap-3">
+		<a href="/" class="text-neutral-200">seedmonic</a>
+		<div class="flex items-center gap-4">
+			<NetworkBadge />
+			<LocaleSwitch />
+		</div>
 	</div>
+	<nav class="flex flex-wrap gap-x-3 gap-y-1 text-sm text-neutral-50/40">
+		{#each links as link}
+			<a href={link.href} class="hover:text-neutral-200">{$t[link.key]}</a>
+		{/each}
+	</nav>
 </div>

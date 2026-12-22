@@ -2,7 +2,7 @@ export default {
 	name: 'seedmonic',
 	version: '0.1.1',
 	title: 'Seedmonic.ru',
-	description: 'seedmonic.ru',
+	description: 'BIP39 wordlists and browser tools',
 	canonical: 'https://seedmonic.ru/',
 	homepage: 'https://seedmonic.ru/',
 	repository: 'https://github.com/Saturnych/seedmonic',

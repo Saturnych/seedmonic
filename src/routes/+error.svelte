@@ -1,9 +1,15 @@
 <script lang="ts">
 	import { page } from '$app/stores';
+	import { t } from '$lib/i18n';
 </script>
 
-<div class="page-error tile">
-	<h1 class="text-danger"><i class="bi bi-exclamation-circle"></i> Error {$page.status}: {$page.error?.message}</h1>
-	<p>The page you have requested has error: {$page.error?.message}.</p>
-	<p><button class="btn btn-primary" on:click={() => window.history.back()}>Go Back</button></p>
+<div class="flex flex-col gap-3">
+	<h1 class="text-2xl">{$t.errorTitle} {$page.status}</h1>
+	<p class="text-neutral-400">{$page.error?.message}</p>
+	<p>
+		<button
+			class="rounded-sm px-2 py-1 text-sm ring-orange-500 hover:text-neutral-100 focus:outline-none focus-visible:ring-2"
+			on:click={() => window.history.back()}>{$t.goBack}</button
+		>
+	</p>
 </div>
