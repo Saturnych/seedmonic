@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import LocaleSwitch from '$lib/components/LocaleSwitch.svelte';
-	import NetworkBadge from '$lib/components/NetworkBadge.svelte';
+	import { t } from '#lib/i18n/index.ts';
+	import LocaleSwitch from '#lib/components/LocaleSwitch.svelte';
+	import NetworkBadge from '#lib/components/NetworkBadge.svelte';
 
 	const links = [
 		{ href: '/', key: 'navHome' },

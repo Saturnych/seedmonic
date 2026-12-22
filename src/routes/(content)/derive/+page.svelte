@@ -1,12 +1,12 @@
 <script lang="ts">
-	import type { Lang } from '$lib/types';
-	import { inspectPhrase } from '$lib/crypto/mnemonic';
-	import { deriveWallet, type DerivedWallet } from '$lib/crypto/derive';
-	import { t } from '$lib/i18n';
-	import LangSelect from '$lib/components/LangSelect.svelte';
-	import PhraseField from '$lib/components/PhraseField.svelte';
-	import SecretWarning from '$lib/components/SecretWarning.svelte';
-	import CopyValue from '$lib/components/CopyValue.svelte';
+	import type { Lang } from '#lib/types.ts';
+	import { inspectPhrase } from '#lib/crypto/mnemonic.ts';
+	import { deriveWallet, type DerivedWallet } from '#lib/crypto/derive.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import LangSelect from '#lib/components/LangSelect.svelte';
+	import PhraseField from '#lib/components/PhraseField.svelte';
+	import SecretWarning from '#lib/components/SecretWarning.svelte';
+	import CopyValue from '#lib/components/CopyValue.svelte';
 
 	let phrase = '';
 	let passphrase = '';
@@ -47,8 +47,10 @@
 	<button
 		type="button"
 		class="w-fit rounded-sm bg-orange-500/90 px-3 py-1 text-neutral-900"
-		on:click={derive}>{$t.deriveAction}</button
+		on:click={derive}
 	>
+		{$t.deriveAction}
+	</button>
 	{#if error}<p class="text-sm text-orange-200">{error}</p>{/if}
 	{#if wallet}
 		<div>
@@ -58,8 +60,10 @@
 				<button
 					type="button"
 					class="py-2 text-sm text-neutral-400 hover:text-neutral-200"
-					on:click={() => (showSeed = true)}>{$t.showSeed}</button
+					on:click={() => (showSeed = true)}
 				>
+					{$t.showSeed}
+				</button>
 			{/if}
 			<CopyValue label={$t.btc44} value={wallet.btc44} />
 			<CopyValue label={$t.btc49} value={wallet.btc49} />
